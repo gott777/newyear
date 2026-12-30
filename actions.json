@@ -1,0 +1,35 @@
+[
+  {"type":"fill","selector":"#playerName","value":"Аня"},
+  {"type":"click","selector":"#nameForm button[type=submit]"},
+  {"type":"assert","selector":"#mainScreen","property":"class","equals":"wrap"},
+  {"type":"assert","selector":"#greetName","property":"text","equals":"Привет, Аня!"},
+
+  {"type":"click","selector":"#arcadeStart"},
+  {"type":"assert","selector":"#arcadeStart","property":"text","equals":"⏸ Пауза"},
+  {"type":"click","selector":"#arcadeStart"},
+  {"type":"assert","selector":"#arcadeStart","property":"text","equals":"▶️ Продолжить"},
+  {"type":"click","selector":"#arcadeStart"},
+  {"type":"assert","selector":"#arcadeStart","property":"text","equals":"⏸ Пауза"},
+
+  {"type":"assert","selector":"#quizStep","property":"text","equals":"Вопрос 1 из 8"},
+  {"type":"click","selector":"#quizOptions .quiz-opt"},
+  {"type":"assert","selector":"#quizFact","property":"class","equals":"fact"},
+  {"type":"click","selector":"#quizNext"},
+  {"type":"assert","selector":"#quizStep","property":"text","equals":"Вопрос 2 из 8"},
+
+  {"type":"click","selector":"#memGrid .mem-card"},
+  {"type":"assert","selector":"#memGrid .mem-card","property":"class","equals":"mem-card flipped"},
+  {"type":"click","selector":"#memRestart"},
+  {"type":"assert","selector":"#memMoves","property":"text","equals":"0"},
+
+  {"type":"click","selector":"#wordLetters button"},
+  {"type":"assert","selector":"#wordLetters button","property":"class","equals":"used"},
+
+  {"type":"click","selector":"#wordSkip"},
+  {"type":"assert","selector":"#wordRound","property":"text","equals":"Слово 2 из 8"},
+
+  {"type":"click","selector":"#tabs button[data-tab=congrats]"},
+  {"type":"assert","selector":"#panel-congrats","property":"class","equals":"panel"},
+  {"type":"click","selector":"#congratsCards .cong"},
+  {"type":"assert","selector":"#congratsCards .cong h3","property":"text","equals":"Счастья в Новый год"}
+]
