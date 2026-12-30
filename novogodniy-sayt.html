@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новогодний праздник — игры и поздравления</title>
+<style>
+  :root{
+    --night:#081725;
+    --night2:#12314f;
+    --ice:#e8f6ff;
+    --gold:#ffd76a;
+    --red:#d93b3b;
+    --pine:#2aa377;
+    --white:#ffffff;
+    --text:#f3f9ff;
+    --muted:#b9d3e8;
+    --card:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:linear-gradient(180deg,var(--night) 0%,var(--night2) 55%,var(--night) 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:1;}
+  .flake{position:absolute;top:-10px;border-radius:50%;background:rgba(255,255,255,.85);animation:fall linear infinite;}
+  @keyframes fall{to{transform:translateY(105vh) translateX(var(--drift));opacity:.35;}}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;}
+  .confetti i{position:absolute;top:-20px;animation:drop linear forwards;}
+  @keyframes drop{to{transform:translateY(110vh) rotate(720deg);opacity:.6;}}
+  .wrap{position:relative;z-index:2;max-width:1020px;margin:0 auto;padding:24px 18px 64px;}
+
+  button,.btn{
+    font-family:inherit;cursor:pointer;border:none;border-radius:12px;font-size:1rem;
+    padding:11px 18px;transition:transform .12s ease,filter .2s ease,box-shadow .2s ease;
+  }
+  button:hover{filter:brightness(1.1);transform:translateY(-1px);}
+  button:active{transform:translateY(0);}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  button:disabled{cursor:default;opacity:.75;transform:none;filter:none;}
+  .btn-primary{background:linear-gradient(135deg,var(--gold),#ffb74d);color:#3d2400;font-weight:700;}
+  .btn-outline{background:rgba(255,255,255,.1);color:var(--text);border:1px solid var(--line);}
+  .hidden{display:none!important;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+  /* Стартовый экран */
+  #startScreen{text-align:center;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  #startScreen .hat{font-size:76px;line-height:1;animation:sway 4s ease-in-out infinite;}
+  @keyframes sway{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+  #startScreen h1{font-size:clamp(1.9rem,5vw,2.9rem);margin:16px 0 8px;color:var(--gold);text-shadow:0 0 26px rgba(255,215,106,.45);}
+  #startScreen p{color:var(--muted);margin:0 0 28px;font-size:1.08rem;}
+  .name-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;width:100%;}
+  .name-form input{
+    flex:1 1 220px;padding:13px 16px;border-radius:12px;border:2px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.12);color:var(--text);font-size:1.05rem;outline:none;
+  }
+  .name-form input:focus{border-color:var(--gold);}
+  .name-form input::placeholder{color:var(--muted);}
+  .hint{font-size:.88rem;color:var(--muted);margin-top:14px;min-height:1.3em;}
+
+  /* Шапка */
+  #mainScreen header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;}
+  #mainScreen header .hat{font-size:34px;}
+  .greet{font-size:1.15rem;color:var(--gold);font-weight:600;flex:1;}
+  .greet small{display:block;color:var(--muted);font-weight:400;font-size:.85rem;margin-top:2px;}
+  .change-name{font-size:.82rem;padding:7px 12px;border-radius:999px;}
+
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 22px;}
+  nav.tabs button{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 18px;}
+  nav.tabs button.active{background:var(--gold);color:#3d2400;border-color:var(--gold);font-weight:700;}
+
+  .panel{animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .panel h2{margin:0 0 6px;color:var(--ice);}
+  .panel .lead{color:var(--muted);margin:0 0 20px;font-size:.95rem;}
+
+  .games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+  .game-card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;
+    display:flex;flex-direction:column;min-width:0;
+    transition:border-color .25s ease,box-shadow .25s ease;
+  }
+  .game-card:hover{border-color:rgba(255,215,106,.35);box-shadow:0 10px 30px rgba(0,0,0,.22);}
+  .game-card.wide{grid-column:1 / -1;}
+  .game-card h3{margin:0 0 4px;color:var(--gold);font-size:1.12rem;display:flex;align-items:center;gap:8px;}
+  .game-card .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#06202f;background:var(--gold);border-radius:999px;padding:2px 8px;}
+  .rules{font-size:.9rem;color:var(--muted);margin:0 0 12px;line-height:1.45;}
+  .hud{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.92rem;color:var(--ice);margin-bottom:12px;}
+  .hud b{color:var(--gold);font-size:1.05rem;}
+  .hud .lives{letter-spacing:2px;}
+  .result{font-size:1.05rem;font-weight:600;color:var(--gold);margin-top:12px;min-height:1.4em;line-height:1.4;}
+
+  input.player-input{
+    padding:10px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.1);color:var(--text);font-size:1rem;outline:none;width:100%;max-width:320px;
+  }
+  input.player-input:focus{border-color:var(--gold);}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+  /* Аркада */
+  .arcade-wrap{position:relative;margin-top:auto;max-width:820px;margin-left:auto;margin-right:auto;width:100%;}
+  #arcadeCanvas{display:block;width:100%;height:auto;background:#08131f;border-radius:14px;border:1px solid var(--line);touch-action:none;}
+  .arcade-overlay{
+    position:absolute;inset:0;border-radius:14px;background:rgba(5,15,24,.82);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:6px;
+  }
+  .arcade-overlay strong{font-size:1.4rem;color:var(--gold);}
+  .arcade-overlay p{margin:0 0 10px;color:var(--muted);font-size:.92rem;}
+  .arcade-controls{display:flex;gap:10px;margin-top:12px;justify-content:center;}
+  .arcade-controls button{min-width:64px;font-size:1.15rem;}
+
+  /* Квиз */
+  .progress{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin-bottom:16px;}
+  .progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--pine),var(--gold));border-radius:999px;transition:width .35s ease;}
+  #quizQ{margin:0 0 14px;font-size:1.08rem;line-height:1.4;color:var(--ice);}
+  .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .quiz-opt{
+    text-align:left;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text);
+    padding:11px 14px;border-radius:12px;font-size:.95rem;line-height:1.35;
+  }
+  .quiz-opt.correct{background:rgba(42,163,119,.3);border-color:var(--pine);color:#d9ffee;}
+  .quiz-opt.wrong{background:rgba(217,59,59,.28);border-color:var(--red);color:#ffe0e0;}
+  .fact{font-size:.9rem;color:var(--ice);background:rgba(255,215,106,.09);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 12px;line-height:1.45;margin:14px 0 0;}
+  #quizNext{margin-top:14px;align-self:flex-start;}
+  .quiz-final{text-align:center;padding:16px 0;}
+  .quiz-final .big{font-size:2.6rem;font-weight:800;color:var(--gold);line-height:1;}
+  .quiz-final .rank{font-size:1.15rem;color:var(--ice);margin-top:10px;}
+
+  /* Memory */
+  .mem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:6px;}
+  .mem-card{position:relative;aspect-ratio:1;background:transparent;border:none;padding:0;perspective:700px;}
+  .mem-inner{position:absolute;inset:0;transition:transform .38s ease;transform-style:preserve-3d;}
+  .mem-card.flipped .mem-inner{transform:rotateY(180deg);}
+  .mem-face{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    font-size:clamp(20px,5vw,30px);
+  }
+  .mem-back{background:linear-gradient(135deg,#1b4061,#0c2236);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.55);}
+  .mem-front{background:rgba(255,215,106,.14);border:1px solid rgba(255,215,106,.45);transform:rotateY(180deg);}
+  .mem-card.matched .mem-front{background:rgba(42,163,119,.22);border-color:var(--pine);box-shadow:0 0 14px rgba(42,163,119,.4);}
+  .mem-card.matched{cursor:default;}
+
+  /* Слово */
+  .word-built{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 14px;min-height:48px;}
+  .word-built .slot{
+    width:34px;height:44px;border-radius:9px;background:rgba(255,255,255,.07);
+    border:2px dashed rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:1.15rem;color:var(--gold);
+  }
+  .word-built .slot.filled{border-style:solid;border-color:rgba(255,215,106,.55);background:rgba(255,215,106,.12);}
+  .word-letters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+  .word-letters button{
+    width:42px;height:42px;padding:0;border-radius:10px;font-weight:700;font-size:1.05rem;
+    background:rgba(255,255,255,.12);border:1px solid var(--line);color:var(--text);
+  }
+  .word-letters button.used{opacity:.22;pointer-events:none;background:rgba(255,255,255,.05);}
+  .shake{animation:shake .4s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(7px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+
+  /* Поздравления */
+  .congrats-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+  .cong{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:150px;cursor:pointer;transition:border-color .25s ease,transform .2s ease;}
+  .cong:hover{border-color:rgba(255,215,106,.45);transform:translateY(-2px);}
+  .cong .emoji{font-size:30px;}
+  .cong h3{margin:8px 0 4px;color:var(--gold);font-size:1rem;}
+  .cong p{color:var(--text);line-height:1.5;font-size:.92rem;margin:.3em 0 0;animation:fade .3s ease;}
+
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:34px;}
+
+  @media (max-width:720px){
+    .games-grid{grid-template-columns:1fr;}
+    .quiz-options{grid-template-columns:1fr;}
+    .mem-grid{gap:7px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .flake,.confetti i{animation:none!important;display:none;}
+    .panel,#startScreen .hat{animation:none;}
+    .mem-inner{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<!-- Стартовый экран -->
+<section id="startScreen" class="wrap">
+  <div class="hat" aria-hidden="true">🎄</div>
+  <h1>Новогодний праздник</h1>
+  <p>Четыре игры, поздравления и немного волшебства. Как вас зовут?</p>
+  <form class="name-form" id="nameForm">
+    <label for="playerName" class="sr-only">Ваше имя</label>
+    <input id="playerName" type="text" maxlength="30" placeholder="Введите ваше имя" autocomplete="off">
+    <button class="btn-primary" type="submit">Начать праздник</button>
+  </form>
+  <div class="hint" id="nameHint" role="status"></div>
+</section>
+
+<!-- Основной экран -->
+<section id="mainScreen" class="wrap hidden">
+  <header>
+    <span class="hat" aria-hidden="true">🎄</span>
+    <div class="greet"><span id="greetName"></span>
+      <small>С наступающим Новым годом!</small>
+    </div>
+    <button class="btn-outline change-name" id="changeName">Сменить имя</button>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Разделы">
+    <button data-tab="games" class="active">Игры</button>
+    <button data-tab="congrats">Поздравления</button>
+  </nav>
+
+  <!-- ИГРЫ -->
+  <div id="panel-games" class="panel">
+    <h2>🎮 Игры</h2>
+    <p class="lead">Рекорды сохраняются на этом компьютере — попробуйте побить свой лучший результат.</p>
+
+    <div class="games-grid">
+
+      <!-- 1. Аркада -->
+      <div class="game-card wide">
+        <h3>1. Поймай подарки <span class="tag">аркада</span></h3>
+        <p class="rules">Управляйте сапожком стрелками ← →, мышью или кнопками. Ловите подарки 🎁, собирайте золотые звёзды ⭐ и уклоняйтесь от снежков ❄️. Три жизни, скорость растёт!</p>
+        <div class="hud">
+          <span>Счёт: <b id="arcadeScore">0</b></span>
+          <span class="lives" id="arcadeLives" aria-label="Жизни">❤️❤️❤️</span>
+          <span>Рекорд: <b id="arcadeBest">0</b></span>
+        </div>
+        <div class="arcade-wrap">
+          <canvas id="arcadeCanvas" width="720" height="420" aria-label="Игровое поле: ловите подарки сапожком"></canvas>
+          <div class="arcade-overlay hidden" id="arcadeOverlay">
+            <strong id="arcadeOverlayTitle">Игра окончена</strong>
+            <p id="arcadeOverlayText"></p>
+            <button class="btn-primary" id="arcadeRestart">Заново</button>
+          </div>
+        </div>
+        <div class="arcade-controls">
+          <button class="btn-outline" id="arcadeLeft" aria-label="Двигать сапожок влево">⬅️</button>
+          <button class="btn-primary" id="arcadeStart">▶️ Играть</button>
+          <button class="btn-outline" id="arcadeRight" aria-label="Двигать сапожок вправо">➡️</button>
+        </div>
+        <div class="result" id="arcadeResult" role="status"></div>
+      </div>
+
+      <!-- 2. Квиз -->
+      <div class="game-card wide">
+        <h3>2. Новогодний квиз <span class="tag">8 вопросов</span></h3>
+        <p class="rules">Проверьте, насколько хорошо вы знаете новогодние традиции. После каждого ответа — небольшой факт.</p>
+        <div id="quizBox" class="game-area">
+          <div class="hud">
+            <span id="quizStep">Вопрос 1 из 8</span>
+            <span>Правильно: <b id="quizScore">0</b></span>
+          </div>
+          <div class="progress"><i id="quizBar"></i></div>
+          <h4 id="quizQ"></h4>
+          <div id="quizOptions" class="quiz-options"></div>
+          <p class="fact hidden" id="quizFact"></p>
+          <button class="btn-primary hidden" id="quizNext">Дальше →</button>
+        </div>
+        <div id="quizResult" class="hidden"></div>
+      </div>
+
+      <!-- 3. Memory -->
+      <div class="game-card">
+        <h3>3. Найди пару <span class="tag">память</span></h3>
+        <p class="rules">16 карточек, 8 пар. Открывайте по две и запоминайте, где что лежит.</p>
+        <div class="hud">
+          <span>Ходы: <b id="memMoves">0</b></span>
+          <span>Время: <b id="memTime">0:00</b></span>
+          <span>Рекорд: <b id="memBest">—</b></span>
+        </div>
+        <div class="mem-grid" id="memGrid"></div>
+        <div class="result" id="memResult" role="status"></div>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn-outline" id="memRestart">🔄 Заново</button>
+        </div>
+      </div>
+
+      <!-- 4. Слово -->
+      <div class="game-card">
+        <h3>4. Собери слово <span class="tag">головоломка</span></h3>
+        <p class="rules">Буквы перепутаны. Нажимайте их по порядку, чтобы собрать новогоднее слово.</p>
+        <div class="hud">
+          <span id="wordRound">Слово 1 из 8</span>
+          <span>Счёт: <b id="wordScore">0</b></span>
+        </div>
+        <p class="rules" id="wordHintText" style="margin-bottom:10px;"></p>
+        <div class="word-built" id="wordBuilt" aria-label="Собранное слово"></div>
+        <div class="word-letters" id="wordLetters"></div>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn-outline" id="wordBack">⌫ Стереть</button>
+          <button class="btn-outline" id="wordHint">💡 Подсказка (−20)</button>
+          <button class="btn-outline" id="wordSkip">Пропустить</button>
+        </div>
+        <div class="result" id="wordMsg" role="status"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ПОЗДРАВЛЕНИЯ -->
+  <div id="panel-congrats" class="panel hidden">
+    <h2>🎉 Поздравления</h2>
+    <p class="lead">Персональные пожелания для <strong id="congratName" style="color:var(--gold)"></strong>. Нажмите на карточку — и запустится салют.</p>
+    <div class="congrats-cards" id="congratsCards"></div>
+  </div>
+
+  
+</section>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  var store = {
+    get:function(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } },
+    set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  var state = { name:"", tab:"games" };
+
+  /* ---------- Снегопад и салют ---------- */
+  function makeSnow(){
+    var snow=$("snow"); if(!snow) return;
+    for(var i=0;i<55;i++){
+      var f=document.createElement("div");
+      f.className="flake";
+      var s=Math.random()*4+2;
+      f.style.width=s+"px"; f.style.height=s+"px";
+      f.style.left=Math.random()*100+"%";
+      f.style.animationDuration=(Math.random()*9+7)+"s";
+      f.style.animationDelay=(-Math.random()*12)+"s";
+      f.style.setProperty("--drift",(Math.random()*90-45)+"px");
+      snow.appendChild(f);
+    }
+  }
+  function makeConfetti(x){
+    var c=$("confetti"); if(!c) return;
+    var colors=["#ffd76a","#d93b3b","#4fd28a","#6ec6ff","#ff8ad4","#ffffff"];
+    for(var i=0;i<46;i++){
+      var p=document.createElement("i");
+      var s=Math.random()*8+6;
+      p.style.width=s+"px"; p.style.height=s+"px";
+      p.style.left=(x==null ? Math.random()*100 : clamp(x+(Math.random()*44-22),0,100))+"%";
+      p.style.animationDuration=(Math.random()*2+1.6)+"s";
+      p.style.animationDelay=(Math.random()*0.35)+"s";
+      p.style.background=colors[Math.floor(Math.random()*colors.length)];
+      c.appendChild(p);
+      setTimeout(function(el){ if(el.parentNode) el.parentNode.removeChild(el); }, 3200);
+    }
+  }
+
+  /* ---------- Стартовый экран ---------- */
+  var savedName = store.get("ny_name","");
+  if(savedName){ $("playerName").value = savedName; }
+
+  $("nameForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name=$("playerName").value.trim();
+    if(!name){ $("nameHint").textContent="Пожалуйста, напишите ваше имя 🙂"; return; }
+    state.name=name.slice(0,30);
+    store.set("ny_name", state.name);
+    $("greetName").textContent="Привет, "+state.name+"!";
+    $("congratName").textContent=state.name;
+    buildCongrats();
+    $("startScreen").classList.add("hidden");
+    $("mainScreen").classList.remove("hidden");
+    makeConfetti(50);
+  });
+
+  $("changeName").addEventListener("click", function(){
+    $("mainScreen").classList.add("hidden");
+    $("startScreen").classList.remove("hidden");
+    $("playerName").value=state.name;
+    $("playerName").focus();
+  });
+
+  /* ---------- Вкладки ---------- */
+  var tabs=document.querySelectorAll("#tabs button");
+  tabs.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.tab=btn.getAttribute("data-tab");
+      tabs.forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      $("panel-games").classList.toggle("hidden", state.tab!=="games");
+      $("panel-congrats").classList.toggle("hidden", state.tab!=="congrats");
+      if(state.tab!=="games" && Arcade.running){ Arcade.pause(); }
+    });
+  });
+
+  /* =========================================================
+     1. АРКАДА: ПОЙМАЙ ПОДАРКИ
+     ========================================================= */
+  var Arcade=(function(){
+    var cv=$("arcadeCanvas"), ctx=cv.getContext("2d");
+    var W=cv.width, H=cv.height;
+    var basketW=96, basketH=26, basketY=H-56;
+    var st={running:false,paused:false,over:false,t:0,score:0,lives:3,combo:0,
+            best:parseInt(store.get("ny_arcade_best","0"),10)||0,
+            items:[],spawnIn:0.4,x:W/2,targetX:W/2,last:0,raf:0,flash:0,leftHeld:false,rightHeld:false,newRecord:false};
+    var stars=[];
+    for(var i=0;i<40;i++){ stars.push({x:Math.random()*W,y:Math.random()*H*.7,s:Math.random()*2+1}); }
+
+    function rr(c,x,y,w,h,r){
+      c.beginPath();
+      c.moveTo(x+r,y);
+      c.arcTo(x+w,y,x+w,y+h,r);
+      c.arcTo(x+w,y+h,x,y+h,r);
+      c.arcTo(x,y+h,x,y,r);
+      c.arcTo(x,y,x+w,y,r);
+      c.closePath();
+    }
+    function hud(){
+      $("arcadeScore").textContent=st.score;
+      $("arcadeLives").textContent=st.lives>0 ? "❤️".repeat(st.lives)+"🤍".repeat(3-st.lives) : "🤍🤍🤍";
+      $("arcadeBest").textContent=st.best;
+    }
+    function reset(){
+      st.t=0; st.score=0; st.lives=3; st.combo=0; st.items=[]; st.spawnIn=0.4;
+      st.x=W/2; st.targetX=W/2; st.over=false; st.flash=0; st.newRecord=false;
+      $("arcadeOverlay").classList.add("hidden");
+      $("arcadeResult").textContent="";
+      hud();
+    }
+    function begin(){
+      reset();
+      st.running=true; st.paused=false;
+      $("arcadeStart").textContent="⏸ Пауза";
+      st.last=performance.now();
+      cancelAnimationFrame(st.raf);
+      st.raf=requestAnimationFrame(loop);
+    }
+    function pause(){
+      if(!st.running) return;
+      st.running=false; st.paused=true;
+      $("arcadeStart").textContent="▶️ Продолжить";
+    }
+    function resume(){
+      st.paused=false; st.running=true;
+      $("arcadeStart").textContent="⏸ Пауза";
+      st.last=performance.now();
+      cancelAnimationFrame(st.raf);
+      st.raf=requestAnimationFrame(loop);
+    }
+    function gameOver(){
+      st.running=false; st.over=true;
+      if(st.score>st.best){ st.best=st.score; store.set("ny_arcade_best",String(st.best)); st.newRecord=true; }
+      hud();
+      $("arcadeStart").textContent="▶️ Играть";
+      $("arcadeOverlayTitle").textContent="Игра окончена";
+      $("arcadeOverlayText").textContent="Ваш счёт: "+st.score+". Рекорд: "+st.best+"."+(st.newRecord?" Новый рекорд! 🏆":"");
+      $("arcadeOverlay").classList.remove("hidden");
+      $("arcadeResult").textContent = st.newRecord
+        ? "🏆 Новый рекорд, "+state.name+"! "+st.score+" очков."
+        : "Счёт: "+st.score+". Попробуйте ещё раз, "+state.name+"!";
+      if(st.newRecord){ makeConfetti(50); }
+      draw();
+    }
+    function spawn(){
+      var r=Math.random();
+      var type = r<0.06 ? "star" : (r<0.32 ? "snow" : "gift");
+      var speed = 130 + Math.min(230, st.t*11) + Math.random()*40;
+      var colors=["#d93b3b","#2aa377","#4a86d6","#c46ad1","#ff9f43"];
+      st.items.push({
+        x: 40+Math.random()*(W-80),
+        y: -24,
+        vy: speed,
+        type: type,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        rot: Math.random()*Math.PI*2,
+        r: type==="gift"?16:14
+      });
+    }
+    function update(dt){
+      st.t+=dt;
+      if(st.leftHeld) st.targetX-=420*dt;
+      if(st.rightHeld) st.targetX+=420*dt;
+      st.targetX=clamp(st.targetX, basketW/2, W-basketW/2);
+      st.x += (st.targetX-st.x)*Math.min(1, dt*14);
+
+      st.spawnIn-=dt;
+      if(st.spawnIn<=0){
+        spawn();
+        st.spawnIn=Math.max(0.34, 0.92-st.t*0.028);
+      }
+      if(st.flash>0) st.flash=Math.max(0, st.flash-dt*2.2);
+
+      for(var i=st.items.length-1;i>=0;i--){
+        var it=st.items[i];
+        it.y+=it.vy*dt;
+        it.rot+=dt*2;
+        var caught = it.y+it.r>basketY-6 && it.y-it.r<basketY+basketH && Math.abs(it.x-st.x)<basketW/2+it.r*0.5;
+        if(caught){
+          st.items.splice(i,1);
+          if(it.type==="gift"){
+            st.combo++;
+            st.score += 10 + Math.min(20, st.combo*2);
+          } else if(it.type==="star"){
+            st.score += 50;
+            makeConfetti(30);
+          } else {
+            st.lives--;
+            st.combo=0;
+            st.flash=1;
+            if(st.lives<=0){ hud(); draw(); gameOver(); return; }
+          }
+          hud();
+          continue;
+        }
+        if(it.y>H+30){
+          st.items.splice(i,1);
+          if(it.type==="gift") st.combo=0;
+        }
+      }
+    }
+    function drawGift(c,it){
+      c.save(); c.translate(it.x,it.y); c.rotate(Math.sin(it.rot)*0.18);
+      c.fillStyle=it.color; rr(c,-14,-14,28,28,4); c.fill();
+      c.fillStyle="rgba(255,255,255,.9)";
+      c.fillRect(-2.5,-14,5,28); c.fillRect(-14,-2.5,28,5);
+      c.restore();
+    }
+    function drawSnow(c,it){
+      c.save(); c.translate(it.x,it.y); c.rotate(it.rot);
+      c.fillStyle="#cfe9ff"; c.beginPath(); c.arc(0,0,it.r,0,Math.PI*2); c.fill();
+      c.strokeStyle="rgba(70,130,190,.75)"; c.lineWidth=2;
+      for(var k=0;k<3;k++){
+        c.beginPath(); c.moveTo(-it.r+3,0); c.lineTo(it.r-3,0); c.stroke();
+        c.rotate(Math.PI/3);
+      }
+      c.restore();
+    }
+    function drawStar(c,it){
+      c.save(); c.translate(it.x,it.y); c.rotate(it.rot*0.5);
+      c.fillStyle="#ffd76a";
+      c.beginPath();
+      for(var k=0;k<5;k++){
+        var a=-Math.PI/2 + k*Math.PI*2/5;
+        var a2=a+Math.PI/5;
+        c.lineTo(Math.cos(a)*it.r, Math.sin(a)*it.r);
+        c.lineTo(Math.cos(a2)*it.r*0.45, Math.sin(a2)*it.r*0.45);
+      }
+      c.closePath(); c.fill();
+      c.restore();
+    }
+    function draw(){
+      var g=ctx.createLinearGradient(0,0,0,H);
+      g.addColorStop(0,"#0a1c2e"); g.addColorStop(1,"#12314f");
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="rgba(255,255,255,.22)";
+      for(var i=0;i<stars.length;i++){ ctx.fillRect(stars[i].x,stars[i].y,stars[i].s,stars[i].s); }
+
+      for(var j=0;j<st.items.length;j++){
+        var it=st.items[j];
+        if(it.type==="gift") drawGift(ctx,it);
+        else if(it.type==="snow") drawSnow(ctx,it);
+        else drawStar(ctx,it);
+      }
+
+      /* сапожок */
+      ctx.save();
+      ctx.translate(st.x,basketY);
+      ctx.fillStyle="#c0392b";
+      rr(ctx,-basketW/2,0,basketW,basketH,8); ctx.fill();
+      ctx.fillStyle="#8e2a20";
+      rr(ctx,-basketW/2+6,0,10,basketH+10,4); ctx.fill();
+      ctx.fillStyle="#ffd76a";
+      ctx.fillRect(-basketW/2,4,basketW,5);
+      ctx.restore();
+
+      if(st.flash>0){
+        ctx.fillStyle="rgba(217,59,59,"+(st.flash*0.28)+")";
+        ctx.fillRect(0,0,W,H);
+      }
+      if(!st.running && !st.paused && !st.over){
+        ctx.fillStyle="rgba(243,249,255,.65)";
+        ctx.font="600 20px -apple-system,Segoe UI,Roboto,Arial,sans-serif";
+        ctx.textAlign="center";
+        ctx.fillText("Нажмите «▶️ Играть», чтобы начать", W/2, H/2-10);
+        ctx.font="15px -apple-system,Segoe UI,Roboto,Arial,sans-serif";
+        ctx.fillStyle="rgba(243,249,255,.4)";
+        ctx.fillText("← → стрелки, мышь или кнопки", W/2, H/2+22);
+        ctx.textAlign="start";
+      }
+    }
+    function loop(ts){
+      if(!st.running) return;
+      var dt=Math.min(0.05,(ts-st.last)/1000);
+      st.last=ts;
+      update(dt);
+      if(!st.running) return;
+      draw();
+      st.raf=requestAnimationFrame(loop);
+    }
+
+    /* управление */
+    $("arcadeStart").addEventListener("click", function(){
+      if(st.over){ begin(); return; }
+      if(st.running){ pause(); return; }
+      if(st.paused){ resume(); return; }
+      begin();
+    });
+    $("arcadeRestart").addEventListener("click", begin);
+    cv.addEventListener("pointermove", function(e){
+      if(!st.running) return;
+      var r=cv.getBoundingClientRect();
+      st.targetX=clamp((e.clientX-r.left)/r.width*W, basketW/2, W-basketW/2);
+    });
+    function holdBtn(el, dir){
+      el.addEventListener("pointerdown", function(e){
+        e.preventDefault();
+        if(dir<0) st.leftHeld=true; else st.rightHeld=true;
+      });
+      ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+        el.addEventListener(ev, function(){ st.leftHeld=false; st.rightHeld=false; });
+      });
+    }
+    holdBtn($("arcadeLeft"),-1);
+    holdBtn($("arcadeRight"),1);
+    document.addEventListener("keydown", function(e){
+      if(state.tab!=="games" || !st.running) return;
+      if(e.key==="ArrowLeft" || e.key==="a" || e.key==="ф"){ st.targetX-=40; e.preventDefault(); }
+      if(e.key==="ArrowRight" || e.key==="d" || e.key==="в"){ st.targetX+=40; e.preventDefault(); }
+    });
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden && st.running) pause();
+    });
+    hud();
+    draw();
+
+    return { get running(){ return st.running; }, pause:pause };
+  })();
+
+  /* =========================================================
+     2. НОВОГОДНИЙ КВИЗ
+     ========================================================= */
+  var QUIZ=[
+    {q:"Где находится официальная резиденция Деда Мороза в России?",
+     o:["Великий Устюг","Вологда","Кострома","Псков"], a:0,
+     f:"С 1999 года вотчиной Деда Мороза официально считается Великий Устюг в Вологодской области."},
+    {q:"Под что принято загадывать желание в новогоднюю ночь?",
+     o:["Под бой барабанов","Под гимн","Под бой курантов","Под хлопки"], a:2,
+     f:"Пока часы бьют 12 раз, нужно успеть загадать желание — так гласит традиция."},
+    {q:"Какой фрукт стал символом Нового года в России?",
+     o:["Арбуз","Мандарин","Ананас","Дыня"], a:1,
+     f:"Запах мандаринов — один из главных новогодних ароматов для многих семей."},
+    {q:"Как называется украшение с огоньками, которое вешают на ёлку?",
+     o:["Мишура","Дождик","Лента","Гирлянда"], a:3,
+     f:"Электрическая гирлянда появилась в конце XIX века и стала символом праздника."},
+    {q:"Сколько ударов бьют куранты в новогоднюю ночь?",
+     o:["12","10","1","24"], a:0,
+     f:"Ровно в полночь куранты бьют 12 раз, знаменуя начало нового года."},
+    {q:"Как зовут внучку и помощницу Деда Мороза?",
+     o:["Метелица","Снегурочка","Снежана","Зимушка"], a:1,
+     f:"Снегурочка — постоянная спутница Деда Мороза на праздниках."},
+    {q:"Что запускают в небо в новогоднюю ночь?",
+     o:["Воздушных змеев","Бумажные самолётики","Фейерверки","Листья"], a:2,
+     f:"Фейерверки и салюты — кульминация новогодней ночи во многих странах."},
+    {q:"Какое блюдо — традиционный новогодний салат в России?",
+     o:["Винегрет","Мимоза","Цезарь","Оливье"], a:3,
+     f:"Оливье — неизменный гость новогоднего стола уже больше века."}
+  ];
+  var quiz={i:0, score:0, answered:false};
+
+  function renderQuiz(){
+    var q=QUIZ[quiz.i];
+    quiz.answered=false;
+    $("quizStep").textContent="Вопрос "+(quiz.i+1)+" из "+QUIZ.length;
+    $("quizScore").textContent=quiz.score;
+    $("quizBar").style.width=Math.round(quiz.i/QUIZ.length*100)+"%";
+    $("quizQ").textContent=q.q;
+    $("quizFact").classList.add("hidden");
+    $("quizFact").textContent="";
+    $("quizNext").classList.add("hidden");
+    var box=$("quizOptions");
+    box.innerHTML="";
+    q.o.forEach(function(text, idx){
+      var b=document.createElement("button");
+      b.className="quiz-opt";
+      b.type="button";
+      b.textContent=text;
+      b.addEventListener("click", function(){ answer(idx); });
+      box.appendChild(b);
+    });
+  }
+  function answer(idx){
+    if(quiz.answered) return;
+    quiz.answered=true;
+    var q=QUIZ[quiz.i];
+    var opts=$("quizOptions").querySelectorAll(".quiz-opt");
+    for(var k=0;k<opts.length;k++){
+      opts[k].disabled=true;
+      if(k===q.a) opts[k].classList.add("correct");
+      else if(k===idx) opts[k].classList.add("wrong");
+    }
+    if(idx===q.a){ quiz.score++; $("quizScore").textContent=quiz.score; }
+    $("quizFact").textContent=q.f;
+    $("quizFact").classList.remove("hidden");
+    $("quizNext").classList.remove("hidden");
+    $("quizNext").textContent = quiz.i===QUIZ.length-1 ? "Показать результат →" : "Дальше →";
+  }
+  $("quizNext").addEventListener("click", function(){
+    quiz.i++;
+    if(quiz.i>=QUIZ.length){ finishQuiz(); return; }
+    renderQuiz();
+  });
+  function finishQuiz(){
+    $("quizBox").classList.add("hidden");
+    var res=$("quizResult");
+    res.classList.remove("hidden");
+    var rank, emoji;
+    if(quiz.score>=8){ rank="Легенда Нового года"; emoji="🏆"; }
+    else if(quiz.score>=6){ rank="Знаток праздника"; emoji="🎄"; }
+    else if(quiz.score>=4){ rank="Хорошее начало"; emoji="❄️"; }
+    else { rank="Есть куда расти"; emoji="☃️"; }
+    res.innerHTML="";
+    var box=document.createElement("div");
+    box.className="quiz-final";
+    var big=document.createElement("div"); big.className="big"; big.textContent=quiz.score+" / "+QUIZ.length;
+    var rk=document.createElement("div"); rk.className="rank"; rk.textContent=emoji+" "+rank;
+    var msg=document.createElement("p"); msg.className="rules"; msg.style.marginTop="8px";
+    msg.textContent=(quiz.score>=8 ? "Идеально, " : "Неплохо, ")+state.name+"! Попробуете улучшить?";
+    var btn=document.createElement("button"); btn.className="btn-primary"; btn.textContent="Пройти заново";
+    btn.addEventListener("click", function(){
+      quiz.i=0; quiz.score=0;
+      $("quizResult").classList.add("hidden");
+      $("quizBox").classList.remove("hidden");
+      renderQuiz();
+    });
+    box.appendChild(big); box.appendChild(rk); box.appendChild(msg); box.appendChild(btn);
+    res.appendChild(box);
+    makeConfetti(50);
+  }
+  renderQuiz();
+
+  /* =========================================================
+     3. НАЙДИ ПАРУ
+     ========================================================= */
+  var MEM_EMOJI=["🎄","🎁","⛄","🔔","❄️","🕯️","🍊","🎅"];
+  var mem={first:null, lock:false, moves:0, matched:0, secs:0, timer:null, started:false};
+  var memBest=parseInt(store.get("ny_mem_best","0"),10)||0;
+  $("memBest").textContent = memBest>0 ? memBest+" ходов" : "—";
+
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function memBuild(){
+    clearInterval(mem.timer); mem.timer=null;
+    mem.first=null; mem.lock=false; mem.moves=0; mem.matched=0; mem.secs=0; mem.started=false;
+    $("memMoves").textContent="0";
+    $("memTime").textContent="0:00";
+    $("memResult").textContent="";
+    var deck=MEM_EMOJI.concat(MEM_EMOJI);
+    shuffle(deck);
+    var grid=$("memGrid");
+    grid.innerHTML="";
+    deck.forEach(function(emo){
+      var b=document.createElement("button");
+      b.className="mem-card";
+      b.type="button";
+      b.setAttribute("data-e",emo);
+      b.setAttribute("aria-label","Карточка");
+      b.innerHTML='<span class="mem-inner"><span class="mem-face mem-back">❄️</span><span class="mem-face mem-front"></span></span>';
+      b.addEventListener("click", function(){ memFlip(b); });
+      grid.appendChild(b);
+    });
+  }
+  function memTick(){
+    mem.secs++;
+    var m=Math.floor(mem.secs/60), s=mem.secs%60;
+    $("memTime").textContent=m+":"+(s<10?"0":"")+s;
+  }
+  function memFlip(card){
+    if(mem.lock || card.classList.contains("matched") || card.classList.contains("flipped")) return;
+    if(!mem.started){ mem.started=true; mem.timer=setInterval(memTick,1000); }
+    card.querySelector(".mem-front").textContent=card.getAttribute("data-e");
+    card.classList.add("flipped");
+    if(!mem.first){ mem.first=card; return; }
+    mem.moves++;
+    $("memMoves").textContent=mem.moves;
+    var a=mem.first, b=card;
+    if(a.getAttribute("data-e")===b.getAttribute("data-e")){
+      a.classList.add("matched"); b.classList.add("matched");
+      mem.first=null; mem.matched++;
+      if(mem.matched===MEM_EMOJI.length){
+        clearInterval(mem.timer); mem.timer=null;
+        $("memResult").textContent="🎉 Все пары найдены за "+mem.moves+" ходов и "+mem.secs+" с. Молодец, "+state.name+"!";
+        var bestNow=parseInt(store.get("ny_mem_best","0"),10)||0;
+        if(bestNow===0 || mem.moves<bestNow){
+          store.set("ny_mem_best",String(mem.moves));
+          $("memBest").textContent=mem.moves+" ходов";
+          $("memResult").textContent+=" Новый рекорд! 🏆";
+        }
+        makeConfetti(60);
+      }
+    } else {
+      mem.lock=true;
+      var fa=a, fb=b;
+      setTimeout(function(){
+        fa.classList.remove("flipped");
+        fb.classList.remove("flipped");
+        mem.first=null; mem.lock=false;
+      }, 800);
+    }
+  }
+  $("memRestart").addEventListener("click", memBuild);
+  memBuild();
+
+  /* =========================================================
+     4. СОБЕРИ СЛОВО
+     ========================================================= */
+  var WORDS=[
+    {w:"СНЕГУРОЧКА", h:"Внучка Деда Мороза"},
+    {w:"ГИРЛЯНДА", h:"Огоньки на ёлке"},
+    {w:"МАНДАРИН", h:"Главный новогодний фрукт"},
+    {w:"ФЕЙЕРВЕРК", h:"Разноцветные огни в небе"},
+    {w:"ПОДАРОК", h:"Лежит под ёлкой"},
+    {w:"СНЕЖИНКА", h:"Звёздочка из снега"},
+    {w:"КУРАНТЫ", h:"Часы на Спасской башне"},
+    {w:"ОЛИВЬЕ", h:"Новогодний салат"}
+  ];
+  var word={idx:0, score:0, streak:0, built:[], pool:[], lock:false};
+
+  function scramble(wordStr){
+    var arr=wordStr.split("");
+    var out;
+    do { shuffle(arr); out=arr.join(""); } while(out===wordStr && wordStr.length>1);
+    return out;
+  }
+  function wordLoad(){
+    var cur=WORDS[word.idx];
+    word.built=[]; word.lock=false;
+    word.pool=scramble(cur.w).split("");
+    $("wordRound").textContent="Слово "+(word.idx+1)+" из "+WORDS.length;
+    $("wordScore").textContent=word.score;
+    $("wordHintText").textContent="Подсказка: "+cur.h;
+    $("wordMsg").textContent="";
+    wordRender();
+  }
+  function wordRender(){
+    var cur=WORDS[word.idx];
+    var builtBox=$("wordBuilt");
+    builtBox.innerHTML="";
+    cur.w.split("").forEach(function(ch, i){
+      var slot=document.createElement("div");
+      slot.className="slot"+(word.built[i]!==undefined?" filled":"");
+      slot.textContent=word.built[i]!==undefined?word.built[i]:"";
+      builtBox.appendChild(slot);
+    });
+    var letters=$("wordLetters");
+    letters.innerHTML="";
+    word.pool.forEach(function(ch, i){
+      var b=document.createElement("button");
+      b.type="button"; b.textContent=ch;
+      if(word.built.indexOf(i)!==-1){ b.classList.add("used"); b.disabled=true; }
+      b.setAttribute("aria-label","Буква "+ch);
+      b.addEventListener("click", function(){ wordPick(i); });
+      letters.appendChild(b);
+    });
+  }
+  function wordPick(poolIndex){
+    if(word.lock) return;
+    if(word.built.indexOf(poolIndex)!==-1) return;
+    var cur=WORDS[word.idx];
+    if(word.built.length>=cur.w.length) return;
+    word.built.push(poolIndex);
+    wordRender();
+    if(word.built.length===cur.w.length){ checkWord(); }
+  }
+  function checkWord(){
+    var cur=WORDS[word.idx];
+    var assembled=word.built.map(function(pi){ return word.pool[pi]; }).join("");
+    if(assembled===cur.w){
+      word.lock=true;
+      var gained=100+word.streak*20;
+      word.score+=gained; word.streak++;
+      $("wordScore").textContent=word.score;
+      $("wordMsg").textContent="🎉 Верно! +"+gained+" очков";
+      makeConfetti(45);
+      setTimeout(function(){
+        word.idx=(word.idx+1)%WORDS.length;
+        wordLoad();
+      }, 1100);
+    } else {
+      $("wordBuilt").classList.add("shake");
+      $("wordMsg").textContent="Пока не то — проверьте порядок букв.";
+      setTimeout(function(){
+        $("wordBuilt").classList.remove("shake");
+        word.built=[]; word.streak=0; wordRender();
+      }, 650);
+    }
+  }
+  $("wordBack").addEventListener("click", function(){
+    if(word.lock) return;
+    word.built.pop();
+    wordRender();
+  });
+  $("wordHint").addEventListener("click", function(){
+    if(word.lock) return;
+    var cur=WORDS[word.idx];
+    word.score=Math.max(0, word.score-20);
+    $("wordScore").textContent=word.score;
+    $("wordMsg").textContent="💡 Слово начинается на «"+cur.w.charAt(0)+"» и связано с подсказкой.";
+  });
+  $("wordSkip").addEventListener("click", function(){
+    if(word.lock) return;
+    word.streak=0;
+    word.idx=(word.idx+1)%WORDS.length;
+    wordLoad();
+  });
+  wordLoad();
+
+  /* =========================================================
+     ПОЗДРАВЛЕНИЯ
+     ========================================================= */
+  var congrats=[
+    {e:"🎄", t:"Счастья в Новый год", m:"Пусть ёлка искрится огнями, а сердце — улыбками! Самых добрых чудес тебе, {name}."},
+    {e:"🦌", t:"Тёплых слов", m:"Пусть каждый день приносит маленькое волшебство. Хорошего настроения и радости, {name}!"},
+    {e:"🎇", t:"Салютуй мечте", m:"Пусть Новый год исполнит все загаданные желания — даже самые смелые, {name}!"},
+    {e:"☃️", t:"Весёлых встреч", m:"Побольше снега, тепла и добрых друзей рядом. С праздником, {name}!"},
+    {e:"🏂", t:"Зимних приключений", m:"Пусть случится что-то незабываемое: путешествие, открытие, новый талант. Вперёд, {name}!"},
+    {e:"🍊", t:"Мандаринового настроения", m:"Яркой зимы, звонкого смеха и сочных мандаринов каждый день! С Новым годом, {name}!"}
+  ];
+  function buildCongrats(){
+    var box=$("congratsCards");
+    box.innerHTML="";
+    congrats.forEach(function(c){
+      var d=document.createElement("div");
+      d.className="cong";
+      d.tabIndex=0;
+      d.setAttribute("role","button");
+      d.setAttribute("aria-label","Открыть поздравление: "+c.t);
+      var em=document.createElement("div"); em.className="emoji"; em.textContent=c.e;
+      var h=document.createElement("h3"); h.textContent=c.t;
+      var msg=document.createElement("p"); msg.textContent=c.m.replace("{name}", state.name || "друг"); msg.className="hidden";
+      d.appendChild(em); d.appendChild(h); d.appendChild(msg);
+      var toggle=function(){
+        var open=msg.classList.toggle("hidden")===false;
+        if(open) makeConfetti(50);
+      };
+      d.addEventListener("click", toggle);
+      d.addEventListener("keydown", function(e){
+        if(e.key==="Enter" || e.key===" "){ e.preventDefault(); toggle(); }
+      });
+      box.appendChild(d);
+    });
+  }
+
+  makeSnow();
+})();
+</script>
+</body>
+</html>
